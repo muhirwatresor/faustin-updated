@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background-color: #f97316; color: white; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+}
+
+@layer components {
+  .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-hover { @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5; }
+  .input-field { @apply w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all duration-200 placeholder:text-slate-400; }
+  .btn-primary { @apply bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]; }
+  .btn-orange { @apply bg-orange-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-orange-700 transition-all duration-200 active:scale-[0.98]; }
+  .btn-outline { @apply px-5 py-2.5 border border-slate-200 rounded-lg font-medium text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition-all duration-200 active:scale-[0.98]; }
+  .page-title { @apply text-2xl font-bold text-slate-900; }
+
+  /* Status Badges */
+  .status-badge-active { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
+  .status-badge-pending { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700; }
+  .status-badge-resolved { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
+  .status-badge-closed { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600; }
+  .status-badge-completed { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700; }
+  .status-badge-scheduled { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700; }
+  .status-badge-cancelled { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600; }
+  .status-badge-adjourned { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700; }
+}
+
+.dark .input-field { @apply bg-slate-700 border-slate-600 text-white focus:ring-blue-500/40; }
+.dark .page-title { @apply text-white; }
+.dark .btn-outline { @apply border-slate-600 text-slate-300 hover:bg-slate-700 hover:border-slate-500; }
+
+/* Dark mode status badges */
+.dark .status-badge-active,
+.dark .status-badge-scheduled { @apply bg-blue-900/30 text-blue-400; }
+.dark .status-badge-pending,
+.dark .status-badge-adjourned { @apply bg-orange-900/30 text-orange-400; }
+.dark .status-badge-resolved,
+.dark .status-badge-completed { @apply bg-blue-900/30 text-blue-400; }
+.dark .status-badge-closed { @apply bg-slate-800 text-slate-400; }
+.dark .status-badge-cancelled { @apply bg-slate-800 text-slate-400; }
+
+/* Tables */
+.dark .table-row-hover tbody tr:hover { background-color: rgba(30, 41, 59, 0.5); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+
+.loading-spinner { display: flex; align-items: center; justify-content: center; padding: 3rem 0; }
+.loading-spinner::after { content: ''; width: 32px; height: 32px; border: 3px solid #e2e8f0; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.7s linear infinite; }
+.dark .loading-spinner::after { border-color: #334155; border-top-color: #3b82f6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.scrollbar-thin::-webkit-scrollbar { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); border-radius: 2px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.5); }
